@@ -1,0 +1,435 @@
+{
+	"info": {
+		"_postman_id": "a036c95d-bb9e-47a2-9e8e-a8c4e03aa066",
+		"name": "DemoWebShop_Automation_API",
+		"description": "Коллекция автотестов для DemoWebShopEndFragment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49733340",
+		"_collection_link": "https://svetlanaalekseeva654-6320915.postman.co/workspace/11092da7-e9d1-4d2d-8437-594e2f3d2fc7/collection/49733340-a036c95d-bb9e-47a2-9e8e-a8c4e03aa066?action=share&source=collection_link&creator=49733340"
+	},
+	"item": [
+		{
+			"name": "ТС1 —  Successful login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Object has id\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json).to.have.property(\"id\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Object contains data.email\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.data.email).to.eql(\"test@user.com\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "User-Agent",
+						"value": "Mozilla/5.0",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"login-test\",\r\n  \"data\": {\r\n    \"email\": \"test@user.com\",\r\n    \"password\": \"ValidPass123\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ТС2 —  Invalid login (negative)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 400\", function () {\r",
+							"    pm.expect(pm.response.code).to.eql(400);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Error message exists\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json).to.have.property(\"error\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ТС3 — Registration with valid data",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Проверяем успешный статус\r",
+							"pm.test(\"Status is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"// Проверяем наличие id в ответе\r",
+							"pm.test(\"Object has id\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json).to.have.property(\"id\");\r",
+							"});\r",
+							"\r",
+							"// Проверяем, что email верный\r",
+							"pm.test(\"Email is correct\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.data.email).to.eql(\"user@example.com\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"user-registration\",\r\n  \"data\": {\r\n    \"email\": \"user@example.com\",\r\n    \"password\": \"ValidPass123\",\r\n    \"age\": 25\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TC4 — Get Object by ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is an array\", () => {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"At least one object returned\", () => {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Object name matches search query\", () => {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body[0].name).to.eql(\"Google Pixel 6 Pro\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects?name=Google Pixel 6 Pro",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Google Pixel 6 Pro"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TC5 —  Create review (Add comment)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1) Проверка статус-кода (200 или 201)\r",
+							"pm.test(\"Status is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"// 2) Ответ содержит id\r",
+							"pm.test(\"Response has id\", function () {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body).to.have.property(\"id\");\r",
+							"});\r",
+							"\r",
+							"// 3) Проверяем, что в ответе сохранены поля review.user и review.comment\r",
+							"pm.test(\"Response contains data.user and data.comment\", function () {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body).to.have.nested.property(\"data.user\");\r",
+							"    pm.expect(body).to.have.nested.property(\"data.comment\");\r",
+							"});\r",
+							"\r",
+							"// 4) Сохраняем id созданного ресурса в переменную окружения для последующих тестов\r",
+							"if (pm.response.json().id) {\r",
+							"    pm.environment.set(\"reviewId\", pm.response.json().id);\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"user-review\",\r\n  \"data\": {\r\n    \"user\": \"svetlana.alekseeva@example.com\",\r\n    \"productId\": \"4882\",\r\n    \"rating\": 5,\r\n    \"comment\": \"Отличный продукт, рекомендую!\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects?Content-Type=application/json",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					],
+					"query": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TC6 — Display created item (Check item visibility)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Проверяем, что ответ успешный\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Проверяем, что объект имеет нужный ID\r",
+							"pm.test(\"Correct object was returned\", function () {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body.id).to.eql(pm.environment.get(\"reviewId\"));\r",
+							"});\r",
+							"\r",
+							"// 3. Проверяем, что объект содержит поле name\r",
+							"pm.test(\"Object has name field\", function () {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body).to.have.property(\"name\");\r",
+							"});\r",
+							"\r",
+							"// 4. Проверяем наличие данных отзыва (comment)\r",
+							"pm.test(\"Object contains review comment\", function () {\r",
+							"    const body = pm.response.json();\r",
+							"    pm.expect(body.data).to.have.property(\"comment\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.restful-api.dev/objects/{{reviewId}}",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects",
+						"{{reviewId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ТС7 —  Successful order completion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Проверка статуса 200/201\r",
+							"pm.test(\"Status code is 200 or 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"// 2. Ответ содержит id (ресурс создан)\r",
+							"pm.test(\"Response contains id\", function () {\r",
+							"    pm.expect(pm.response.json()).to.have.property(\"id\");\r",
+							"});\r",
+							"\r",
+							"// 3. Response name совпадает\r",
+							"pm.test(\"Resource name is correct\", function () {\r",
+							"    pm.expect(pm.response.json().name).to.eql(\"Order #888\");\r",
+							"});\r",
+							"\r",
+							"// 4. Сохраняем ID заказа в переменную\r",
+							"let createdId = pm.response.json().id;\r",
+							"pm.environment.set(\"orderId\", createdId);\r",
+							"pm.test(\"orderId saved\", function () {\r",
+							"    pm.expect(createdId).to.not.be.undefined;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Order #888\",\r\n  \"data\": {\r\n    \"customer\": \"Test User\",\r\n    \"items\": [\r\n      \"Laptop\",\r\n      \"Mouse\"\r\n    ],\r\n    \"total\": 1299.99,\r\n    \"status\": \"confirmed\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.restful-api.dev/objects",
+					"protocol": "https",
+					"host": [
+						"api",
+						"restful-api",
+						"dev"
+					],
+					"path": [
+						"objects"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
